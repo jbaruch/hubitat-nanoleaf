@@ -1,0 +1,49 @@
+// Test-only build. Nothing here ships to a hub: drivers/NanoleafPanels.groovy is installed as a
+// single source file and compiled by the hub's own Groovy 2.4 sandbox. This build runs the Spock
+// specs against the driver's logic on a normal JVM through src/test/groovy/hubitat/
+// HubitatDriverHarness.groovy.
+//
+// Groovy 4, not 5: Spock publishes no groovy-5.0 variant, and its compiler plugin refuses to run
+// on a Groovy it was not built against. .github/dependabot.yml ignores Groovy majors for that reason.
+plugins {
+    id 'groovy'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+dependencies {
+    constraints {
+        def groovy4Only = {
+            version { strictly '[4.0, 5.0)' }
+            because 'Spock publishes no groovy-5.0 variant. Raise together with a spock-bom that has one.'
+        }
+        testImplementation('org.apache.groovy:groovy', groovy4Only)
+        testImplementation('org.apache.groovy:groovy-json', groovy4Only)
+    }
+
+    testImplementation 'org.apache.groovy:groovy:4.0.33'
+    testImplementation 'org.apache.groovy:groovy-json:4.0.33'
+    testImplementation platform('org.spockframework:spock-bom:2.4-groovy-4.0')
+    testImplementation 'org.spockframework:spock-core'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    // The driver is read at runtime, not compiled onto the classpath, so declare it as an input or
+    // an edit leaves the task UP-TO-DATE without running a spec.
+    inputs.files('drivers/NanoleafPanels.groovy').withPathSensitivity(PathSensitivity.RELATIVE)
+
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+}

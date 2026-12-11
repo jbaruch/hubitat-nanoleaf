@@ -1,0 +1,31 @@
+# Renewal for every pinned dependency here.
+#
+# Not tracked by Dependabot: the Gradle version in gradle/wrapper/gradle-wrapper.properties.
+# Review every 6 months or when the JDK in .github/workflows/tests.yml moves, and bump with
+# `./gradlew wrapper --gradle-version <v>` as its own commit.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      gradle:
+        patterns: ["*"]
+    ignore:
+      # Spock has no groovy-5.0 variant; a Groovy 5 bump fails to compile the specs.
+      - dependency-name: "org.apache.groovy:*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pre-commit
+    directory: "/"
+    schedule:
+      interval: monthly

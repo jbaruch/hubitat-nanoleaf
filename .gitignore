@@ -1,0 +1,13 @@
+# Gradle (github/gitignore Gradle.gitignore); the wrapper jar under gradle/wrapper/ IS committed
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local agent settings
+.claude/settings.local.json

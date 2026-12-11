@@ -1,0 +1,19 @@
+{
+  "packageName": "Nanoleaf Panels",
+  "author": "Baruch Sadogursky",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.5.1",
+  "dateReleased": "2026-12-11",
+  "documentationLink": "https://github.com/jbaruch/hubitat-nanoleaf",
+  "licenseFile": "https://raw.githubusercontent.com/jbaruch/hubitat-nanoleaf/main/LICENSE",
+  "releaseNotes": "Local-API driver for Nanoleaf Shapes, Elements, Canvas and Lines: pairing, switch, level, color, color temperature and effects by index or name.",
+  "drivers": [
+    {
+      "id": "bfd5bd28-57a6-43f4-a614-f999c54c0e21",
+      "name": "Nanoleaf Panels",
+      "namespace": "jbaruch",
+      "location": "https://raw.githubusercontent.com/jbaruch/hubitat-nanoleaf/main/drivers/NanoleafPanels.groovy",
+      "required": true
+    }
+  ]
+}

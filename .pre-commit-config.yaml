@@ -1,0 +1,7 @@
+# Secret scan before every commit. Install once with `pre-commit install`.
+# The pin is renewed by Dependabot (pre-commit ecosystem), see .github/dependabot.yml.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
