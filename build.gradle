@@ -3,8 +3,8 @@
 // specs against the driver's logic on a normal JVM through src/test/groovy/hubitat/
 // HubitatDriverHarness.groovy.
 //
-// Groovy 4, not 5: Spock publishes no groovy-5.0 variant, and its compiler plugin refuses to run
-// on a Groovy it was not built against. renovate.json holds Groovy and Spock on 4 for that reason.
+// Spock publishes one variant per Groovy major, and its compiler plugin refuses to run on a Groovy
+// it was not built against. The constraint below and renovate.json keep the two on the same major.
 plugins {
     id 'groovy'
 }
@@ -21,17 +21,17 @@ java {
 
 dependencies {
     constraints {
-        def groovy4Only = {
-            version { strictly '[4.0, 5.0)' }
-            because 'Spock publishes no groovy-5.0 variant. Raise together with a spock-bom that has one.'
+        def groovy6Only = {
+            version { strictly '[6.0, 7.0)' }
+            because 'spock-bom is the groovy-6.0 variant. Move both majors together.'
         }
-        testImplementation('org.apache.groovy:groovy', groovy4Only)
-        testImplementation('org.apache.groovy:groovy-json', groovy4Only)
+        testImplementation('org.apache.groovy:groovy', groovy6Only)
+        testImplementation('org.apache.groovy:groovy-json', groovy6Only)
     }
 
-    testImplementation 'org.apache.groovy:groovy:4.0.33'
-    testImplementation 'org.apache.groovy:groovy-json:4.0.33'
-    testImplementation platform('org.spockframework:spock-bom:2.5-groovy-4.0')
+    testImplementation 'org.apache.groovy:groovy:6.0.1'
+    testImplementation 'org.apache.groovy:groovy-json:6.0.1'
+    testImplementation platform('org.spockframework:spock-bom:2.5-groovy-6.0')
     testImplementation 'org.spockframework:spock-core'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
