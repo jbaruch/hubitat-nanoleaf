@@ -4,7 +4,7 @@
 // HubitatDriverHarness.groovy.
 //
 // Groovy 4, not 5: Spock publishes no groovy-5.0 variant, and its compiler plugin refuses to run
-// on a Groovy it was not built against. .github/dependabot.yml ignores Groovy majors for that reason.
+// on a Groovy it was not built against. renovate.json holds Groovy and Spock on 4 for that reason.
 plugins {
     id 'groovy'
 }

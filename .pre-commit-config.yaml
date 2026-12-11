@@ -1,5 +1,5 @@
 # Secret scan before every commit. Install once with `pre-commit install`.
-# The pin is renewed by Dependabot (pre-commit ecosystem), see .github/dependabot.yml.
+# The pin is renewed by Renovate (pre-commit manager, enabled in renovate.json).
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
