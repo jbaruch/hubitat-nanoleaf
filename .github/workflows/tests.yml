@@ -1,7 +1,7 @@
 # Runs the Spock suite on every PR and on main. The specs never touch a hub or a controller;
 # docs/manual-validation.md covers what only a real hub can show.
 #
-# Action pins are renewed by Dependabot (github-actions ecosystem), see dependabot.yml.
+# Action pins, Gradle dependencies and the Gradle wrapper are renewed by Renovate, see renovate.json.
 name: tests
 
 on:
