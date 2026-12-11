@@ -1,19 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "schedule:monthly"],
+  "extends": [
+    "config:recommended",
+    "schedule:monthly"
+  ],
   "pre-commit": {
     "enabled": true
   },
   "packageRules": [
     {
-      "description": "Spock publishes one variant per Groovy major, and the specs run on Groovy 4 (see build.gradle). Stay on the groovy-4.0 variant; move Groovy and Spock together in one PR.",
-      "matchPackageNames": ["org.spockframework:spock-bom"],
-      "allowedVersions": "/-groovy-4\\.0$/"
+      "description": "The specs run on the hub's Groovy 2.4 (see build.gradle). Groovy and Spock follow Hubitat, not upstream.",
+      "matchPackageNames": [
+        "org.codehaus.groovy:**",
+        "org.spockframework:**"
+      ],
+      "enabled": false
     },
     {
-      "description": "Groovy majors move only together with a matching Spock variant.",
-      "matchPackageNames": ["org.apache.groovy:**"],
-      "allowedVersions": "<5.0"
+      "description": "Java 8 is the test toolchain Groovy 2.4 needs; only the JDK that runs Gradle moves.",
+      "matchDepNames": [
+        "java-jdk",
+        "java"
+      ],
+      "matchCurrentValue": "/^(1\\.)?8$/",
+      "enabled": false
     }
   ]
 }

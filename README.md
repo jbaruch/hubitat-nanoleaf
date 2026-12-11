@@ -61,8 +61,10 @@ color temperature replaces the running effect with a solid color.
 ./gradlew test
 ```
 
-The Spock specs load the driver against a small stub of the Hubitat driver API and check request
-paths and bodies, the scale mapping, effect selection, pairing, and the connection status. They
+The Spock specs run on Groovy 2.4, the version the hub compiles drivers with, so they need a
+Java 8 toolchain next to the JDK that runs Gradle
+(`-Porg.gradle.java.installations.paths=<jdk8 home>` if Gradle cannot find it). They load the
+driver against a small stub of the Hubitat driver API and check request paths and bodies, the scale mapping, effect selection, pairing, and the connection status. They
 cannot show how the hub schedules polls or serializes requests.
 [docs/manual-validation.md](docs/manual-validation.md) is the live-hub procedure and its results.
 

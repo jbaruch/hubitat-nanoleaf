@@ -3,8 +3,10 @@
 // specs against the driver's logic on a normal JVM through src/test/groovy/hubitat/
 // HubitatDriverHarness.groovy.
 //
-// Groovy 4, not 5: Spock publishes no groovy-5.0 variant, and its compiler plugin refuses to run
-// on a Groovy it was not built against. renovate.json holds Groovy and Spock on 4 for that reason.
+// The specs run on the hub's language: Groovy 2.4.21 (the last 2.4 release) with Spock
+// 1.3-groovy-2.4, on a Java 8 toolchain because Groovy 2.4 predates later JVMs. Gradle itself
+// runs on a newer JDK. These versions are final and track the hub, not upstream, so
+// renovate.json holds them; move them only when Hubitat moves its Groovy.
 plugins {
     id 'groovy'
 }
@@ -15,25 +17,14 @@ repositories {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(8)
     }
 }
 
 dependencies {
-    constraints {
-        def groovy4Only = {
-            version { strictly '[4.0, 5.0)' }
-            because 'Spock publishes no groovy-5.0 variant. Raise together with a spock-bom that has one.'
-        }
-        testImplementation('org.apache.groovy:groovy', groovy4Only)
-        testImplementation('org.apache.groovy:groovy-json', groovy4Only)
-    }
-
-    testImplementation 'org.apache.groovy:groovy:4.0.33'
-    testImplementation 'org.apache.groovy:groovy-json:4.0.33'
-    testImplementation platform('org.spockframework:spock-bom:2.5-groovy-4.0')
-    testImplementation 'org.spockframework:spock-core'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.codehaus.groovy:groovy:2.4.21'
+    testImplementation 'org.codehaus.groovy:groovy-json:2.4.21'
+    testImplementation 'org.spockframework:spock-core:1.3-groovy-2.4'
 }
 
 test {
@@ -41,7 +32,7 @@ test {
     // an edit leaves the task UP-TO-DATE without running a spec.
     inputs.files('drivers/NanoleafPanels.groovy').withPathSensitivity(PathSensitivity.RELATIVE)
 
-    useJUnitPlatform()
+    useJUnit()
     testLogging {
         events 'passed', 'failed', 'skipped'
         exceptionFormat 'full'

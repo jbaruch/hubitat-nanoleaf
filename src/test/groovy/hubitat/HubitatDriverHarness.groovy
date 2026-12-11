@@ -34,6 +34,16 @@ abstract class HubitatDriverScript extends Script {
 
     def propertyMissing(String name, Object value) { settings[name] = value }
 
+    // Groovy 2.4's Script.setProperty writes every property to the binding, even when the class
+    // declares a field of that name, so `driver.httpResponse = {...}` would leave the field null.
+    void setProperty(String name, Object value) {
+        if (metaClass.hasProperty(this, name)) {
+            metaClass.setProperty(this, name, value)
+        } else {
+            super.setProperty(name, value)
+        }
+    }
+
     void sendEvent(Map event) {
         events << event
         if (event.name != null) device.attributes[event.name as String] = event.value

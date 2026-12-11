@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
-          java-version: '21'
+          # 8 runs the specs on the hub's Groovy 2.4 (see build.gradle); 21, listed last, runs Gradle.
+          java-version: |
+            8
+            21
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew test
+      - run: ./gradlew test -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
